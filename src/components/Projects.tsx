@@ -1,61 +1,78 @@
-import smartpath from "@/assets/logo-smartpath.svg"
-import kathy from "@/assets/kathy-text.png"
-const projects = [
-  {
-    title: "Smartpath.id",
-    description: "A comprehensive career development and e-learning platform empowering Indonesian students and professionals to advance their education and careers.",
-    techs: ["Next.js", "express.js", "Prisma", "PostgreSQL"],
-    preview: smartpath,
-    view:"https://smartpath.id/",
-    backcolor:"#f7c948"
-  },
-  {
-    title: "Kathy AI",
-    description: "An AI Powered RAG Chatbot designed for easy setup for all big stores",
-    techs:  ["Next.js", "FastAPI", "PostgreSQL"],
-    preview: kathy,
-    view:"https://github.com/RickWijaya/KathyAI",
-    backcolor:"#262626"
-  }
-  
-];
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { projects } from "@/data/projects";
 
 const Projects = () => (
-  <section id="projects" className="py-20 px-4 sm:px-6 bg-gray-950">
-    <div className="max-w-6xl mx-auto">
-      <h2 className="text-3xl font-bold text-foreground mb-10">Featured Works</h2>
-      <div className="flex gap-6 overflow-x-auto scrollbar-hide pb-4">
-        {projects.map((p) => (
-          <div
-            key={p.title}
-            className="flex-shrink-0 w-[350px] sm:w-[400px] rounded-2xl bg-card ring-1 ring-border shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+  <section
+    id="projects"
+    className="bg-[radial-gradient(circle_at_top,_rgba(134,190,255,0.14),_transparent_24%),linear-gradient(180deg,#08101d_0%,#0b1323_100%)] px-4 py-20 sm:px-6"
+  >
+    <div className="mx-auto max-w-6xl">
+      <div className="mb-10 flex items-end justify-between gap-4">
+        <div>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#86beff]">
+            Portfolio Projects
+          </p>
+          <h2 className="text-3xl font-bold text-foreground">Featured Works</h2>
+        </div>
+      </div>
+
+      <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide">
+        {projects.map((project) => (
+          <article
+            key={project.slug}
+            className="flex w-[350px] flex-shrink-0 flex-col overflow-hidden rounded-[28px] bg-white/95 shadow-sm ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:w-[400px]"
           >
-            <div className={`h-48 flex items-center justify-center`} style={{backgroundColor: p.backcolor}}>
+            <div className="relative h-52 overflow-hidden bg-[linear-gradient(135deg,#19499a_0%,#86beff_100%)] p-6">
+              <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/15 blur-2xl" />
+
+              <div className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-white/30">
+                <img
+                  src={project.iconImage}
+                  alt={`${project.title} icon`}
+                  className="h-full w-full object-contain p-2"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = "/fallback-icon.png";
+                  }}
+                />
+              </div>
+
               <img
-                src={p.preview}
-                alt={p.title}
+                src={project.screenshots[0]}
+                alt={project.title}
+                className="h-full w-full rounded-3xl border border-white/25 object-cover shadow-2xl"
               />
             </div>
-            <div className="p-6">
-              <h3 className="text-lg font-bold text-foreground mb-2">{p.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">
-                {p.description}
+
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="mb-2 text-lg font-bold text-slate-950">
+                {project.title}
+              </h3>
+
+              <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                {project.description}
               </p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                {p.techs.map((t) => (
+
+              <div className="mb-6 flex flex-wrap gap-2">
+                {project.techStack.slice(0, 4).map((tech) => (
                   <span
-                    key={t}
-                    className="px-2.5 py-1 rounded-2xl bg-secondary text-xs font-medium text-secondary-foreground"
+                    key={tech}
+                    className="rounded-full bg-[#19499a]/5 px-2.5 py-1 text-xs font-medium text-[#19499a]"
                   >
-                    {t}
+                    {tech}
                   </span>
                 ))}
               </div>
-              <a href={p.view} target="_blank" className="px-4 py-2 rounded-2xl ring-1 ring-border text-sm font-semibold text-foreground hover:bg-secondary transition-all duration-300">
+              <Link
+                to={`/project/${project.slug}`}
+                className="mt-auto inline-flex items-center gap-2 self-start rounded-2xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-gray-200 transition-all duration-300 hover:border-[#86beff] hover:bg-[#f8fbff] hover:text-[#19499a]"
+              >
                 View Project
-              </a>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>
