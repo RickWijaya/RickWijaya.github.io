@@ -40,3 +40,8 @@
 .read-the-docs {
   color: #888;
 }
+
+.bg-cs-grid {
+    background-image: url("assets/grid.png");
+    background-size: 100px;
+}

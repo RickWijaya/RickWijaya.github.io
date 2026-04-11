@@ -4,44 +4,62 @@
 
 @layer base {
   :root {
-    --background: 34 33% 93%;
-    --foreground: 30 10% 15%;
+    /* Core Background System (Dark Portfolio Theme) */
+    --background: 240 10% 6%;          /* gray-950 */
+    --foreground: 0 0% 100%;           /* white */
 
-    --card: 34 30% 96%;
-    --card-foreground: 30 10% 15%;
+    --card: 240 6% 10%;                /* gray-900 */
+    --card-foreground: 0 0% 100%;
 
-    --popover: 34 30% 96%;
-    --popover-foreground: 30 10% 15%;
+    --popover: 240 6% 12%;             /* gray-850 approx */
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 34 22% 62%;
-    --primary-foreground: 34 30% 98%;
+    /* Primary = Purple Brand */
+    --primary: 270 59% 56%;            /* purple-600 */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 34 25% 88%;
-    --secondary-foreground: 30 10% 20%;
+    /* Secondary = Violet Accent */
+    --secondary: 270 60% 70%;          /* purple-400 */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 34 20% 90%;
-    --muted-foreground: 30 8% 45%;
+    /* Muted Grays */
+    --muted: 240 5% 83%;               /* gray-300 */
+    --muted-foreground: 240 5% 65%;    /* gray-400/500 approx */
 
-    --accent: 34 18% 55%;
-    --accent-foreground: 34 30% 98%;
+    /* Accent = Blue */
+    --accent: 217 91% 60%;             /* #2563eb */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Highlight / Yellow */
+    --warning: 45 93% 58%;             /* yellow-500 */
+    --warning-foreground: 0 0% 10%;
 
-    --border: 34 18% 78%;
-    --input: 34 18% 78%;
-    --ring: 34 22% 62%;
+    /* Destructive (default red scale kept standard) */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 1rem;
+    /* Borders */
+    --border: 240 6% 25%;              /* gray-700 */
+    --input: 240 6% 25%;
+    --ring: 270 59% 56%;
 
-    --sidebar-background: 34 30% 96%;
-    --sidebar-foreground: 30 10% 15%;
-    --sidebar-primary: 34 22% 62%;
-    --sidebar-primary-foreground: 34 30% 98%;
-    --sidebar-accent: 34 25% 88%;
-    --sidebar-accent-foreground: 30 10% 20%;
-    --sidebar-border: 34 18% 78%;
-    --sidebar-ring: 34 22% 62%;
+    /* Special Brand Colors Used */
+    --linkedin: 201 100% 35%;          /* #0077B5 */
+    --custom-purple: 265 59% 59%;      /* #805ad5 */
+    --theme-dark: 245 40% 14%;         /* #1e1b4b */
+    --light-gray: 0 0% 89%;            /* #e3e3e3 */
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 240 6% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 270 59% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 60% 70%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 6% 25%;
+    --sidebar-ring: 270 59% 56%;
   }
 }
 
