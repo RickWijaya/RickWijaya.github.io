@@ -18,11 +18,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-BIP-nuJh.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CuNA46h-.css">
+    <script type="module" crossorigin src="/assets/index-Dk3zIY0d.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DF781A4-.css">
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get("redirect");
+
+        if (!redirect) return;
+
+        window.history.replaceState(null, "", redirect);
+      })();
+    </script>
   </body>
 </html>
