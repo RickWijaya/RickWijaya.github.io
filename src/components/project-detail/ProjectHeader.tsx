@@ -14,7 +14,7 @@ const ProjectHeader = ({ project }: ProjectHeaderProps) => {
     <header className="relative overflow-hidden rounded-[32px] border border-white/60 bg-white/85 p-6 shadow-sm ring-1 ring-gray-200 backdrop-blur md:p-10">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(134,190,255,0.22),_transparent_30%),radial-gradient(circle_at_bottom_left,_rgba(25,73,154,0.16),_transparent_34%)]" />
 
-      <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end ">
         <div className="max-w-3xl">
           <Link
             to="/#projects"

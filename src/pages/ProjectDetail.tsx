@@ -1,44 +1,59 @@
-import { Github, Home, SearchX } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Download, Github, SearchX } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
-import ProjectFeaturesList from "@/components/project-detail/ProjectFeaturesList";
-import ProjectGallery from "@/components/project-detail/ProjectGallery";
-import ProjectHeader from "@/components/project-detail/ProjectHeader";
-import ProjectTechStack from "@/components/project-detail/ProjectTechStack";
-import { getProjectBySlug } from "@/data/projects";
-
-const sectionCardClass = "rounded-[28px] border bg-white p-6 shadow-sm ring-1 ring-gray-200";
+import { getProjectBySlug, projects } from "@/data/projects";
 
 const ProjectDetail = () => {
-  const { slug } = useParams<{ slug: string }>();
-  const project = getProjectBySlug(slug);
+  const { slug } = useParams<{ slug?: string }>();
+  const project = slug ? getProjectBySlug(slug) : projects[0];
+  const [activeImage, setActiveImage] = useState(project?.screenshots[0] ?? "");
+  const relatedProjects = projects.filter((item) => item.slug !== project?.slug);
+
+  useEffect(() => {
+    if (!project) return;
+    setActiveImage(project.screenshots[0]);
+  }, [project]);
+
+  useEffect(() => {
+    if (!project || project.screenshots.length <= 1) return;
+
+    const interval = window.setInterval(() => {
+      setActiveImage((currentImage) => {
+        const currentIndex = project.screenshots.findIndex((screenshot) => screenshot === currentImage);
+        const nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % project.screenshots.length;
+        return project.screenshots[nextIndex];
+      });
+    }, 4500);
+
+    return () => window.clearInterval(interval);
+  }, [project]);
 
   if (!project) {
     return (
-      <main className="min-h-screen bg-[linear-gradient(180deg,#eef6ff_0%,#f8fbff_45%,#ffffff_100%)] px-4 py-10 sm:px-6">
-        <div className="mx-auto flex max-w-3xl flex-col items-center justify-center rounded-[32px] border border-white/70 bg-white/90 px-6 py-16 text-center shadow-sm ring-1 ring-gray-200 backdrop-blur">
-          <div className="mb-6 rounded-full bg-[#19499a]/10 p-4 text-[#19499a]">
+      <main className="min-h-screen bg-[linear-gradient(180deg,#07111f_0%,#091a2b_48%,#06111e_100%)] px-4 py-10 text-white sm:px-6">
+        <div className="mx-auto flex max-w-3xl flex-col items-center justify-center rounded-[32px] border border-white/10 bg-white/5 px-6 py-16 text-center backdrop-blur">
+          <div className="mb-6 rounded-full bg-[#4db6ff]/10 p-4 text-[#8cd8ff]">
             <SearchX className="h-8 w-8" />
           </div>
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#19499a]">Project Not Found</p>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-950">No case study matches this slug.</h1>
-          <p className="mt-4 max-w-xl text-base leading-8 text-slate-600">
-            We looked for <span className="font-semibold text-slate-800">{slug}</span>, but it is not available in the
-            current portfolio data.
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#8cd8ff]">Project Not Found</p>
+          <h1 className="mt-4 text-4xl font-bold tracking-tight text-white">No showcase matches this slug.</h1>
+          <p className="mt-4 max-w-xl text-base leading-8 text-slate-300">
+            We looked for <span className="font-semibold text-white">{slug}</span>, but it is not available in the current portfolio data.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#19499a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#163f87]"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#4db6ff] px-5 py-3 text-sm font-semibold text-slate-950 transition hover:brightness-95"
             >
-              <Home className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" />
               Return home
             </Link>
             <Link
-              to="/#projects"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 ring-1 ring-gray-200 transition hover:border-[#86beff] hover:text-[#19499a]"
+              to="/project"
+              className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              Browse projects
+              Open featured project
             </Link>
           </div>
         </div>
@@ -46,56 +61,223 @@ const ProjectDetail = () => {
     );
   }
 
+  const galleryImage = activeImage || project.screenshots[0];
+
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#eef6ff_0%,#f8fbff_40%,#ffffff_100%)] px-4 py-6 sm:px-6 sm:py-10">
-      <div className="mx-auto max-w-6xl space-y-8">
-        <ProjectHeader project={project} />
+    <main className="min-h-screen bg-[#07111f] px-4 py-6 text-white sm:px-6 sm:py-8">
+      <div className="fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(93,173,255,0.22),_transparent_28%),radial-gradient(circle_at_82%_10%,_rgba(47,211,178,0.18),_transparent_18%),linear-gradient(180deg,#07111f_0%,#091a2b_46%,#06111e_100%)]" />
+      </div>
 
-        <div className="grid gap-8 xl:grid-cols-[1.35fr_0.9fr]">
-          <div className="space-y-8">
-            <ProjectGallery screenshots={project.screenshots} title={project.title} />
+      <div className="mx-auto max-w-7xl space-y-8">
+        <header className="overflow-hidden rounded-[34px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-6 shadow-[0_30px_90px_rgba(0,0,0,0.28)] backdrop-blur sm:p-8 lg:p-10">
+          <div className={`grid gap-8 ${project.demoGif ? "lg:grid-cols-[1.05fr_0.95fr] lg:items-center" : "mx-auto max-w-4xl"}`}>
+            <div>
+              <Link
+                to="/#apps"
+                className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back to app library
+              </Link>
 
-            <section className={sectionCardClass}>
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#19499a]">Demo</p>
-              <h2 className="mt-2 text-2xl font-semibold text-slate-950">Walkthrough highlight</h2>
-              <div className="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-[#f8fbff] p-3">
-                <img src={project.demoGif} alt={`${project.title} demo walkthrough`} className="mx-auto w-full max-w-4xl" />
+              <div className="mb-6 flex items-center gap-4">
+                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-[26px] bg-white shadow-sm">
+                  {project.iconImage ? (
+                    <img src={project.iconImage} alt={`${project.title} icon`} className="h-full w-full object-contain p-3" />
+                  ) : (
+                    <span className="text-2xl font-bold text-slate-950">{project.icon}</span>
+                  )}
+                </div>
+
+                <div>
+                  <p className="text-sm uppercase tracking-[0.28em] text-[#8cd8ff]">Project showcase</p>
+                  <h1 className="mt-2 text-4xl font-black tracking-tight text-white sm:text-5xl">{project.title}</h1>
+                </div>
               </div>
-            </section>
-          </div>
 
-          <div className="space-y-8">
-            <section className={sectionCardClass}>
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#19499a]">Description</p>
-              <p className="mt-5 text-base leading-8 text-slate-600">{project.fullDescription}</p>
-            </section>
+              <p className="max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">{project.description}</p>
 
-            <ProjectTechStack techStack={project.techStack} />
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-[#4db6ff] px-5 py-3 text-sm font-semibold text-slate-950 transition hover:brightness-95"
+                  >
+                    <Download className="h-4 w-4" />
+                    Open live website
+                  </a>
+                ) : null}
 
-            <ProjectFeaturesList features={project.features} />
+                {project.githubUrl ? (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    <Github className="h-4 w-4" />
+                    View source
+                  </a>
+                ) : null}
+              </div>
 
-            {project.githubUrl ? (
-              <section className={`${sectionCardClass} bg-[linear-gradient(180deg,#19499a_0%,#143876_100%)] text-white`}>
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#bfddff]">Source</p>
-                <h2 className="mt-2 text-2xl font-semibold">Explore implementation details</h2>
-                <p className="mt-4 text-sm leading-7 text-[#dbeafe]">
-                  The repository is available if you want to review architecture, code quality, and shipped product
-                  decisions in more detail.
-                </p>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#19499a] transition hover:-translate-y-0.5 hover:bg-[#eaf4ff]"
-                >
-                  <Github className="h-4 w-4" />
-                  View repository
-                </a>
-              </section>
+              <div className="mt-8">
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#8cd8ff]">Tech stack</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {project.techStack.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-[#4db6ff]/25 bg-[#4db6ff]/10 px-4 py-2 text-sm font-medium text-[#b8e5ff]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {project.demoGif ? (
+              <div className="hidden lg:block">
+                <div className="overflow-hidden rounded-[32px] border border-white/10 bg-[#081220] p-4">
+                  <img
+                    src={project.demoGif}
+                    alt={`${project.title} animated walkthrough`}
+                    className="h-[320px] w-full rounded-[26px] object-contain bg-[#081220] xl:h-[360px]"
+                  />
+                </div>
+              </div>
             ) : null}
           </div>
-        </div>
+        </header>
+
+        <section className="space-y-8">
+          {project.demoGif ? (
+            <article className="rounded-[32px] border border-white/10 bg-white/5 p-5 backdrop-blur sm:p-6 lg:hidden">
+              <div className="mb-4">
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#8cd8ff]">Walkthrough</p>
+                <h2 className="mt-2 text-2xl font-bold text-white">Motion preview</h2>
+              </div>
+              <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#081220] p-3">
+                <img
+                  src={project.demoGif}
+                  alt={`${project.title} animated walkthrough`}
+                  className="h-[260px] w-full rounded-[22px] object-cover object-top sm:h-[360px]"
+                />
+              </div>
+            </article>
+          ) : null}
+
+          <article className="rounded-[32px] border border-white/10 bg-white/5 p-5 backdrop-blur sm:p-6">
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#8cd8ff]">Preview</p>
+                <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">Screenshots</h2>
+              </div>
+              <div className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300">
+                {project.screenshots.length} screenshots
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#081220] p-3">
+                <img
+                  src={galleryImage}
+                  alt={`${project.title} screenshot main`}
+                  className="h-[260px] w-full rounded-[22px] object-cover object-top sm:h-[360px] lg:h-[420px]"
+                />
+              </div>
+
+              <div className="mt-4 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                {project.screenshots.map((screenshot, index) => {
+                  const isActive = screenshot === galleryImage;
+
+                  return (
+                    <button
+                      key={`${project.slug}-preview-${index}`}
+                      type="button"
+                      onClick={() => setActiveImage(screenshot)}
+                      className={`h-20 w-28 flex-none overflow-hidden rounded-[18px] border transition sm:h-24 sm:w-36 ${
+                        isActive
+                          ? "border-[#4db6ff] ring-2 ring-[#4db6ff]/40"
+                          : "border-white/10 opacity-80 hover:opacity-100"
+                      }`}
+                      aria-label={`Show screenshot ${index + 1} of ${project.screenshots.length}`}
+                    >
+                      <img src={screenshot} alt={`${project.title} thumbnail ${index + 1}`} className="h-full w-full object-cover object-top" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </article>
+
+          <div className="grid gap-8 lg:grid-cols-2">
+            <article className="rounded-[32px] border border-white/10 bg-white/5 p-6 backdrop-blur">
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#8cd8ff]">About the app</p>
+              <p className="mt-5 whitespace-pre-line text-sm leading-8 text-slate-300">{project.fullDescription}</p>
+            </article>
+
+            <article className="rounded-[32px] border border-white/10 bg-white/5 p-6 backdrop-blur">
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#8cd8ff]">Key features</p>
+              <div className="mt-5 space-y-4">
+                {project.features.map((feature) => (
+                  <div key={feature} className="flex items-start gap-3 rounded-[22px] border border-white/10 bg-[#081120] p-4">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-[#4db6ff]" />
+                    <p className="text-sm leading-7 text-slate-300">{feature}</p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </div>
+        </section>
+
+        {relatedProjects.length ? (
+          <section className="rounded-[32px] border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#8cd8ff]">More apps</p>
+                <h2 className="mt-3 text-2xl font-bold text-white">You might also like</h2>
+              </div>
+              <Link
+                to="/#apps"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#b8e5ff] transition hover:text-white"
+              >
+                Back to library
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {relatedProjects.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={`/project/${item.slug}`}
+                  className="group overflow-hidden rounded-[28px] border border-white/10 bg-[#081120] p-4 transition hover:-translate-y-1 hover:border-[#4db6ff]/35"
+                >
+                  <img
+                    src={item.screenshots[0]}
+                    alt={item.title}
+                    className="h-52 w-full rounded-[22px] border border-white/10 object-cover object-top"
+                  />
+                  <div className="mt-4 flex items-center gap-3">
+                    <img src={item.iconImage} alt={`${item.title} icon`} className="h-12 w-12 rounded-2xl bg-white object-contain p-2" />
+                    <div>
+                      <h3 className="font-semibold text-white">{item.title}</h3>
+                      <p className="text-sm text-slate-400">{item.description}</p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
+      <footer className="py-8 text-center text-xs text-muted-foreground border-t border-border">
+        © 2026 Ricky Wijaya. Built with passion.
+      </footer>
     </main>
   );
 };

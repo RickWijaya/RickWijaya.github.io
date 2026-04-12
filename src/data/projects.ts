@@ -1,10 +1,19 @@
-import kathyIcon from "@/assets/kathy-text.png";
+import kathyIcon from "@/assets/kathy-avatar.png";
 import smartpathIcon from "@/assets/smartpathicon.png";
 import smartpathScreenshot1 from "@/assets/smartpathScreenshot1.png";
 import smartpathScreenshot2 from "@/assets/smartpathScreenshot2.png";
 import smartpathScreenshot3 from "@/assets/smartpathScreenshot3.png";
 import smartpathGif from "@/assets/smartpathGif.gif";
 import smartpathScreenshot4 from "@/assets/smartpathScreenshot4.png";
+
+import kathyScreenshot1 from "@/assets/kathyScreenshot1.png";
+import kathyScreenshot2 from "@/assets/kathyScreenshot2.png";
+import kathyScreenshot3 from "@/assets/kathyScreenshot3.png";
+import kathyScreenshot4 from "@/assets/kathyScreenshot4.png";
+import kathyScreenshot5 from "@/assets/kathyScreenshot5.png";
+import kathyScreenshot6 from "@/assets/kathyScreenshot6.png";
+import kathyGif from "@/assets/kathyGif.gif";
+
 export type Project = {
   slug: string;
   title: string;
@@ -57,7 +66,7 @@ Corporations requiring customized training solutions for their teams`,
       "Retail-ready AI assistant built for large stores that need fast knowledge retrieval, guided support, and a low-friction setup process.",
     fullDescription:
       "Kathy AI turns fragmented store knowledge into an assistant that teams can actually rely on during busy operating hours. The experience was shaped around speed, confidence, and operational simplicity: clean ingestion flows for documents, retrieval-augmented responses that cite relevant knowledge, and conversation patterns that feel helpful rather than robotic. For the portfolio presentation, the layout highlights practical business value first, then supports it with detailed product explanation, interface previews, and implementation notes that signal strong product thinking to recruiters.",
-    techStack: ["Next.js", "TypeScript", "FastAPI", "LangChain", "PostgreSQL", "OpenAI API"],
+    techStack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL"],
     features: [
       "RAG-powered assistant that answers questions from internal SOPs and product documents.",
       "Role-based workspace setup for store managers, support teams, and knowledge owners.",
@@ -65,9 +74,9 @@ Corporations requiring customized training solutions for their teams`,
       "Document ingestion flow with source attribution to reduce hallucination risk.",
     ],
     screenshots: [
-      
+      kathyScreenshot1, kathyScreenshot2, kathyScreenshot3, kathyScreenshot4, kathyScreenshot5, kathyScreenshot6
     ],
-    demoGif: "", 
+    demoGif: kathyGif,
     githubUrl: "https://github.com/RickWijaya/KathyAI",
   }
 ];

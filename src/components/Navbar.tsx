@@ -16,7 +16,6 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
-  /* Detect scroll for background */
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -26,7 +25,6 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  /* Scroll Spy (Active Section Highlight) */
   useEffect(() => {
     const sections = navLinks.map((link) =>
       document.querySelector(link.href)
@@ -86,60 +84,42 @@ const Navbar = () => {
               `}
             >
               {link.label}
-
-              {/* Active underline */}
-              {activeSection === link.href && (
-                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary rounded-full transition-all duration-300" />
-              )}
             </a>
           ))}
 
         </div>
 
-        {/* Mobile Toggle */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          className="inline-flex rounded-xl border border-white/10 bg-white/5 p-2 text-white md:hidden"
+          onClick={() => setMobileOpen((open) => !open)}
           aria-label="Toggle menu"
         >
-          <span
-            className={`block w-5 h-0.5 bg-foreground transition-all duration-300 ${
-              mobileOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          />
-          <span
-            className={`block w-5 h-0.5 bg-foreground transition-all duration-300 ${
-              mobileOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block w-5 h-0.5 bg-foreground transition-all duration-300 ${
-              mobileOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          />
+          <span className="flex h-5 w-5 flex-col items-center justify-center gap-1">
+            <span className={`block h-0.5 w-4 bg-current transition ${mobileOpen ? "translate-y-1.5 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-4 bg-current transition ${mobileOpen ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-4 bg-current transition ${mobileOpen ? "-translate-y-1.5 -rotate-45" : ""}`} />
+          </span>
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-card/95 backdrop-blur-lg border-t border-border px-6 py-4 space-y-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className={`block text-sm font-medium transition-colors
-                ${
+        <div className="border-t border-white/10 bg-[#091423]/96 px-4 py-4 backdrop-blur-xl md:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`rounded-2xl px-4 py-3 text-sm font-medium transition ${
                   activeSection === link.href
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }
-              `}
-            >
-              {link.label}
-            </a>
-          ))}
-
+                    ? "bg-white text-slate-950"
+                    : "bg-white/5 text-slate-200 hover:bg-white/10"
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
       )}
     </nav>
