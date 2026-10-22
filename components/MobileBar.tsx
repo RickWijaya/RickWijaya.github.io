@@ -31,10 +31,10 @@ export function MobileBar() {
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[150%] opacity-0"
       }`}
     >
-      <span className="pulse-dot size-2 shrink-0 rounded-full bg-orange" />
-      <p className="flex-1 truncate text-sm text-white/80">Open to remote work</p>
+      <span className="size-2 shrink-0 rounded-full bg-[#22c55e]" />
+      <p className="flex-1 truncate text-sm text-white/80">Available for remote work</p>
       <a href={`mailto:${profile.email}`} className="rounded-xl bg-orange px-4 py-2 text-sm font-bold text-navy">
-        Hire me
+        Get in touch
       </a>
     </div>
   );

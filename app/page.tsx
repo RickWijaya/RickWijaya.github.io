@@ -1,14 +1,13 @@
 import Image from "next/image";
 import { ChatDemo } from "@/components/ChatDemo";
 import { CopyEmail } from "@/components/CopyEmail";
-import { CountUp } from "@/components/CountUp";
 import { LocalTime } from "@/components/LocalTime";
 import { MobileBar } from "@/components/MobileBar";
 import { Nav } from "@/components/Nav";
 import { ReportDemo } from "@/components/ReportDemo";
 import { Reveal } from "@/components/Reveal";
 import { ArrowIcon, GitHubIcon, LinkedInIcon, SectionHeading, ServiceIcon, Tag } from "@/components/ui";
-import { about, experience, marquee, profile, projects, services, skills, stats, type Project } from "@/content/site";
+import { about, experience, marquee, profile, projects, services, skills, type Project } from "@/content/site";
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
       <main id="top">
         <Hero />
         <Marquee />
-        <Stats />
         <Services />
         <Work />
         <Experience />
@@ -31,44 +29,51 @@ export default function Home() {
 }
 
 function Hero() {
+  const iconLink =
+    "grid size-[52px] place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-white hover:text-white";
   return (
     <section className="grid-bg relative overflow-hidden bg-navy text-white">
-      <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] size-[640px] rounded-full bg-blue/35 blur-[120px]" />
-      <div aria-hidden className="pointer-events-none absolute bottom-[-200px] left-[-120px] size-[420px] rounded-full bg-orange/20 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] size-[640px] rounded-full bg-blue/30 blur-[120px]" />
 
-      <div className="relative mx-auto grid max-w-6xl gap-6 px-5 pt-10 sm:px-8 sm:pt-16 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-4">
+      <div className="relative mx-auto grid max-w-6xl gap-8 px-5 pt-12 sm:px-8 sm:pt-20 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-4">
         <Reveal className="md:pb-24">
-          <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-white/85">
-            <span className="pulse-dot size-2 rounded-full bg-orange" />
+          <p className="mb-6 inline-flex items-center gap-2 text-sm text-white/70">
+            <span className="size-2 rounded-full bg-[#22c55e]" />
             {profile.availability}
           </p>
-          <h1 className="font-display text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.25rem]">
-            I build the systems businesses <span className="text-orange">run on.</span>
+          <h1 className="font-display text-5xl leading-[1.02] font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+            {profile.name}
           </h1>
+          <p className="mt-3 font-display text-xl font-semibold text-orange sm:text-2xl">{profile.role}</p>
           <p className="mt-6 max-w-xl text-lg text-white/70">{profile.intro}</p>
 
-          <dl className="mt-7 space-y-2 border-l-2 border-orange pl-4">
+          <dl className="mt-8 grid max-w-xl gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
             {profile.facts.map((fact) => (
-              <div key={fact.label} className="flex flex-wrap gap-x-3 text-[0.95rem]">
-                <dt className="w-20 font-mono text-xs leading-6 tracking-wider text-orange uppercase">{fact.label}</dt>
-                <dd className="text-white/90">{fact.value}</dd>
+              <div key={fact.label}>
+                <dt className="text-xs font-medium tracking-wider text-white/45 uppercase">{fact.label}</dt>
+                <dd className="mt-1 text-[0.95rem] text-white/90">{fact.value}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-orange px-6 py-3.5 font-bold text-navy transition-colors hover:bg-orange-hover"
+              className="rounded-full bg-orange px-6 py-3.5 font-bold text-navy transition-colors hover:bg-orange-hover"
             >
-              Hire me
-              <ArrowIcon className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Get in touch
             </a>
             <a
               href="#work"
               className="rounded-full border border-white/25 px-6 py-3.5 font-semibold text-white transition-colors hover:border-white hover:bg-white/5"
             >
-              See my work
+              View projects
+            </a>
+            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={iconLink}>
+              <LinkedInIcon />
+            </a>
+            <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconLink}>
+              <GitHubIcon />
             </a>
             {profile.cvUrl && (
               <a href={profile.cvUrl} download className="px-3 py-3.5 font-semibold text-white/70 hover:text-white">
@@ -78,10 +83,9 @@ function Hero() {
           </div>
         </Reveal>
 
-        <Reveal delay={150} className="relative mx-auto h-[400px] w-full max-w-[440px] sm:h-[520px] md:h-[600px] md:max-w-none">
+        <Reveal delay={150} className="relative mx-auto h-[380px] w-full max-w-[420px] sm:h-[500px] md:h-[580px] md:max-w-none">
           {/* Blue arch the portrait stands in front of. */}
-          <div aria-hidden className="absolute inset-x-[10%] bottom-0 h-[82%] rounded-t-full bg-blue" />
-          <div aria-hidden className="absolute top-[6%] right-[4%] size-24 rounded-full border-[10px] border-orange sm:size-28" />
+          <div aria-hidden className="absolute inset-x-[12%] bottom-0 h-[80%] rounded-t-full bg-blue" />
           <Image
             src="/images/profile-cut.webp"
             alt={`Portrait of ${profile.name}`}
@@ -91,12 +95,6 @@ function Hero() {
             fetchPriority="high"
             className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
           />
-          <div className="float absolute bottom-6 -left-1 w-[205px] sm:bottom-12 sm:w-[250px] md:left-0 lg:-left-4">
-            <ReportDemo compact />
-          </div>
-          <p className="absolute top-[30%] -right-1 rounded-xl bg-white px-3 py-2 text-xs font-bold text-navy shadow-xl sm:right-0 sm:text-sm">
-            <span className="mr-1 text-orange">●</span> 8 clients · AU & SG
-          </p>
         </Reveal>
       </div>
     </section>
@@ -111,29 +109,11 @@ function Marquee() {
         {items.map((item, i) => (
           <span key={i} className="flex items-center gap-8" aria-hidden={i >= marquee.length}>
             {item}
-            <span className="text-orange">✦</span>
+            <span className="text-white/40">/</span>
           </span>
         ))}
       </div>
     </div>
-  );
-}
-
-function Stats() {
-  return (
-    <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-        {stats.map((stat, i) => (
-          <Reveal key={stat.label} delay={i * 80} className="border-t-[3px] border-navy pt-4">
-            <dt className="font-display text-5xl font-extrabold tracking-tight text-ink sm:text-6xl">
-              <CountUp value={stat.value} suffix={stat.suffix} />
-              <span className="text-orange">.</span>
-            </dt>
-            <dd className="mt-2 max-w-[24ch] text-sm leading-relaxed text-muted">{stat.label}</dd>
-          </Reveal>
-        ))}
-      </dl>
-    </section>
   );
 }
 
@@ -149,12 +129,8 @@ function Services() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="What I do"
-          title={
-            <>
-              One developer, from the <span className="text-blue">ERP</span> to the <span className="text-orange">browser.</span>
-            </>
-          }
-          intro="Most businesses run on an ERP and a handful of web tools that never quite talk to each other. I work on both sides."
+          title="ERP, web and AI development."
+          intro="I work across enterprise ERP and modern web stacks, so reports, internal tools and customer-facing apps can come from one developer."
         />
       </div>
       <div className="no-scrollbar mx-auto flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:px-8 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible">

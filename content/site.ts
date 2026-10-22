@@ -3,13 +3,12 @@
 
 export const profile = {
   name: "Ricky Wijaya",
-  role: "Epicor ERP Developer & Full-Stack Engineer",
-  headline: "I build the systems businesses run on.",
+  role: "Epicor ERP & Full-Stack Developer",
   intro:
-    "From Epicor ERP reports and dashboards to modern web apps and AI tools. I turn business requirements into software teams actually use.",
+    "I build Epicor reports, dashboards and integrations, and full-stack web applications with Next.js, TypeScript and PostgreSQL. Based in Indonesia, working remotely with clients in Australia and Singapore.",
   location: "Bekasi, Indonesia",
   timezone: "GMT+7",
-  availability: "Open to remote roles & projects",
+  availability: "Available for remote work",
   // The short "bit about me" lines under the hero intro.
   facts: [
     { label: "Studying", value: "Computer Science, President University" },
@@ -24,13 +23,6 @@ export const profile = {
     github: "https://github.com/RickWijaya",
   },
 };
-
-export const stats = [
-  { value: 8, suffix: "", label: "ERP clients supported across Australia & Singapore" },
-  { value: 2, suffix: "", label: "Countries served remotely from Indonesia" },
-  { value: 3, suffix: "", label: "Stacks in production: Epicor, Next.js and RAG / LLM" },
-  { value: 4, suffix: "", label: "Languages spoken, English at professional level" },
-];
 
 // Scrolling strip under the hero.
 export const marquee = [

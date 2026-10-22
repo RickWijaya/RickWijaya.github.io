@@ -98,15 +98,6 @@ body {
   animation: marquee 40s linear infinite;
 }
 
-@keyframes pulse-dot {
-  0% { box-shadow: 0 0 0 0 rgb(255 106 31 / 0.55); }
-  70% { box-shadow: 0 0 0 8px rgb(255 106 31 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(255 106 31 / 0); }
-}
-.pulse-dot {
-  animation: pulse-dot 2.2s ease-out infinite;
-}
-
 @keyframes blink {
   50% { opacity: 0; }
 }
@@ -114,15 +105,8 @@ body {
   animation: blink 1s step-end infinite;
 }
 
-@keyframes float {
-  50% { transform: translateY(-8px); }
-}
-.float {
-  animation: float 6s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .marquee-track, .pulse-dot, .caret, .float { animation: none; }
+  .marquee-track, .caret { animation: none; }
 }

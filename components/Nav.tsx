@@ -7,7 +7,6 @@ const links = [
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
 ];
 
 export function Nav() {
@@ -67,7 +66,7 @@ export function Nav() {
             href={`mailto:${profile.email}`}
             className="ml-3 rounded-full bg-orange px-5 py-2 text-sm font-bold text-navy transition-colors hover:bg-orange-hover"
           >
-            Hire me
+            Contact
           </a>
         </div>
       </nav>
