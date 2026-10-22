@@ -1,8 +1,0 @@
-#root {
-  min-height: 100vh;
-}
-
-.bg-cs-grid {
-  background-image: url("assets/grid.png");
-  background-size: 100px;
-}

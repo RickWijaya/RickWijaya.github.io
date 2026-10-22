@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Calm blue on white. Every color is a token so dark mode only swaps values. */
+:root {
+  --bg: #fbfcfe;
+  --surface: #ffffff;
+  --subtle: #f2f5fa;
+  --ink: #0e1726;
+  --muted: #566275;
+  --faint: #8a95a6;
+  --line: #e4e9f1;
+  --accent: #2552c4;
+  --accent-hover: #1b419f;
+  --accent-soft: #ebf0fb;
+  --accent-ink: #ffffff;
+}
+
+/* Light is the default. Dark tokens are ready for a future toggle: set data-theme="dark" on <html>. */
+:root[data-theme="dark"] {
+  --bg: #0b111c;
+  --surface: #101826;
+  --subtle: #141e2e;
+  --ink: #e6ebf3;
+  --muted: #9aa6b8;
+  --faint: #6c788b;
+  --line: #1f2a3c;
+  --accent: #85a8f5;
+  --accent-hover: #a4bff8;
+  --accent-soft: #17233a;
+  --accent-ink: #0b111c;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-serif-display);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Scroll reveal: only hidden once JS has confirmed it can reveal it again. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgb(34 160 107 / 0.45); }
+  70% { box-shadow: 0 0 0 7px rgb(34 160 107 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(34 160 107 / 0); }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .pulse-dot { animation: none; }
+}
