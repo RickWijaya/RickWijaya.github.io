@@ -9,7 +9,12 @@ export const profile = {
     "From Epicor ERP reports and dashboards to modern web apps and AI tools. I turn business requirements into software teams actually use.",
   location: "Bekasi, Indonesia",
   timezone: "GMT+7",
-  availability: "Available for remote roles & projects",
+  availability: "Open to remote roles & projects",
+  // The short "bit about me" lines under the hero intro.
+  facts: [
+    { label: "Studying", value: "Computer Science, President University" },
+    { label: "Currently", value: "ERP Developer, Kairos Business Solutions" },
+  ],
   email: "rickywijaya.it@gmail.com",
   photo: "/images/profile.webp",
   // Drop a PDF into /public and set this to e.g. "/Ricky-Wijaya-CV.pdf" to show a CV button.
@@ -21,10 +26,16 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "8", label: "ERP clients supported across Australia & Singapore" },
-  { value: "2", label: "Remote roles across ERP and full-stack development" },
-  { value: "3.90", label: "GPA at President University, on scholarship" },
-  { value: "4", label: "Languages: Indonesian, Malay, English, Mandarin" },
+  { value: 8, suffix: "", label: "ERP clients supported across Australia & Singapore" },
+  { value: 2, suffix: "", label: "Countries served remotely from Indonesia" },
+  { value: 3, suffix: "", label: "Stacks in production: Epicor, Next.js and RAG / LLM" },
+  { value: 4, suffix: "", label: "Languages spoken, English at professional level" },
+];
+
+// Scrolling strip under the hero.
+export const marquee = [
+  "Epicor ERP", "C#", "SQL Server", "SSRS", "BAQ", "Next.js", "TypeScript",
+  "PostgreSQL", "Prisma", "Docker", "GitHub Actions", "RAG", "LLM APIs", "n8n",
 ];
 
 export const services = [
@@ -53,9 +64,9 @@ export type Project = {
   summary: string;
   highlights: string[];
   stack: string[];
+  // "chat" and "report" are animated demos; "screens" shows the screenshots in a laptop frame.
+  visual: "chat" | "report" | "screens";
   images?: { src: string; alt: string }[];
-  // Shown instead of screenshots when the work is confidential.
-  pipeline?: string[];
   links?: { label: string; href: string }[];
 };
 
@@ -74,6 +85,7 @@ export const projects: Project[] = [
       "Admin analytics, model selection and retrieval tuning in one dashboard",
     ],
     stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Vector embeddings"],
+    visual: "chat",
     images: [
       { src: "/images/kathy-6.webp", alt: "Kathy AI chat interface answering a question with sources" },
       { src: "/images/kathy-2.webp", alt: "Kathy AI analytics dashboard" },
@@ -87,7 +99,7 @@ export const projects: Project[] = [
     kind: "Epicor client work · Kairos Business Solutions",
     period: "2026 – now",
     summary:
-      "Custom reporting and dashboards for businesses running Epicor ERP. Client details stay confidential, so this shows the approach rather than the data.",
+      "Custom reporting and dashboards for businesses running Epicor ERP. Client data stays confidential, so the demo here uses sample numbers.",
     highlights: [
       "Built SSRS reports end to end: BAQ queries, RDD data definitions and RDL layouts",
       "Designed dashboards and menu interfaces that removed manual reporting steps",
@@ -95,7 +107,7 @@ export const projects: Project[] = [
       "Integrated with Epicor through its REST API and SQL Server",
     ],
     stack: ["Epicor ERP", "SSRS", "BAQ", "C#", "SQL Server"],
-    pipeline: ["Business question", "BAQ", "RDD", "RDL layout", "SSRS report"],
+    visual: "report",
   },
   {
     slug: "smartpath",
@@ -111,6 +123,7 @@ export const projects: Project[] = [
       "Dockerized deployments shipped through GitHub Actions",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Express", "Prisma", "PostgreSQL", "Docker"],
+    visual: "screens",
     images: [
       { src: "/images/smartpath-1.webp", alt: "SmartPath landing page" },
       { src: "/images/smartpath-3.webp", alt: "SmartPath e-learning management table" },
@@ -145,14 +158,6 @@ export const experience = [
     ],
     stack: ["Next.js", "Express", "PostgreSQL", "Prisma", "Docker"],
   },
-  {
-    company: "SmartPath",
-    role: "Video Editor (Part-time)",
-    period: "Sep 2025 – Dec 2025",
-    location: "Remote",
-    points: ["Edited 40–100 minute course videos on AI, data analytics and web development"],
-    stack: ["Adobe Creative Suite"],
-  },
 ];
 
 export const skills = [
@@ -166,20 +171,23 @@ export const skills = [
 
 export const about = {
   paragraphs: [
-    "I'm a Computer Science student at President University who ended up in two worlds most developers keep apart: enterprise ERP and modern web development. During the day I help businesses in Australia and Singapore get more out of Epicor; the rest of the time I build web apps and AI tools.",
-    "Before code, I made films, and won first place at the IT Olympiad film competition twice. That background still shapes how I work: start from the audience, keep things clear, and polish the details.",
+    "I work in two worlds most developers keep apart: enterprise ERP and modern web development. Day to day I help businesses in Australia and Singapore get more out of Epicor; the rest of the time I build web apps and AI tools.",
+    "That mix means I can talk to operations teams about their reports and to engineers about their APIs, and build the thing that connects both.",
+  ],
+  languages: [
+    { name: "Indonesian", level: "Native" },
+    { name: "Malay", level: "Native" },
+    { name: "English", level: "Professional" },
+    { name: "Mandarin", level: "Basic" },
   ],
   education: [
     {
       school: "President University",
-      detail: "B.Sc. Computer Science · GPA 3.90 / 4.00 · Jababeka Scholarship (Rank 2)",
+      detail: "B.Sc. Computer Science · Jababeka Scholarship recipient",
       period: "2024 – Present",
     },
-    { school: "SMK Dharma Loka", detail: "Multimedia", period: "2021 – 2024" },
   ],
-  highlights: [
-    "1st Place & Overall Champion, IT Olympiad 10 Film Competition (2022)",
-    "1st Place, IT Olympiad 11 Film Competition (2023)",
+  certifications: [
     "Speaker, “Navigating Life With AI” seminar for high school students (2025)",
     "BNSP certified Junior Web Developer",
     "AWS: Prompt Engineering, Machine Learning & Serverless foundations",

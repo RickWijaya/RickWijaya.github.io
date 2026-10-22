@@ -1,55 +1,46 @@
 @import "tailwindcss";
 
-/* Calm blue on white. Every color is a token so dark mode only swaps values. */
+/* Navy + electric blue, with orange as the high-energy pop color. */
 :root {
-  --bg: #fbfcfe;
-  --surface: #ffffff;
-  --subtle: #f2f5fa;
-  --ink: #0e1726;
-  --muted: #566275;
-  --faint: #8a95a6;
-  --line: #e4e9f1;
-  --accent: #2552c4;
-  --accent-hover: #1b419f;
-  --accent-soft: #ebf0fb;
-  --accent-ink: #ffffff;
-}
-
-/* Light is the default. Dark tokens are ready for a future toggle: set data-theme="dark" on <html>. */
-:root[data-theme="dark"] {
-  --bg: #0b111c;
-  --surface: #101826;
-  --subtle: #141e2e;
-  --ink: #e6ebf3;
-  --muted: #9aa6b8;
-  --faint: #6c788b;
-  --line: #1f2a3c;
-  --accent: #85a8f5;
-  --accent-hover: #a4bff8;
-  --accent-soft: #17233a;
-  --accent-ink: #0b111c;
+  --bg: #ffffff;
+  --subtle: #f4f6fb;
+  --ink: #0a1430;
+  --muted: #4a5672;
+  --faint: #8590a8;
+  --line: #e3e8f2;
+  --navy: #0a1430;
+  --navy-2: #121e45;
+  --blue: #2b59ff;
+  --blue-hover: #1e46e0;
+  --blue-soft: #e8eeff;
+  --orange: #ff6a1f;
+  --orange-hover: #ff7f3d;
+  --orange-soft: #fff0e6;
 }
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-surface: var(--surface);
   --color-subtle: var(--subtle);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-ink: var(--accent-ink);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-blue: var(--blue);
+  --color-blue-hover: var(--blue-hover);
+  --color-blue-soft: var(--blue-soft);
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-orange-soft: var(--orange-soft);
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-serif-display);
+  --font-display: var(--font-jakarta);
   --font-mono: var(--font-jetbrains);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -57,25 +48,40 @@ body {
   color: var(--ink);
   font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--ink);
+  background: var(--orange);
+  color: var(--navy);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--orange);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Faint blueprint grid used on dark sections. */
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Scroll reveal: only hidden once JS has confirmed it can reveal it again. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(20px);
   transition:
     opacity 0.7s ease,
     transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -85,17 +91,38 @@ body {
   transform: none;
 }
 
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
 @keyframes pulse-dot {
-  0% { box-shadow: 0 0 0 0 rgb(34 160 107 / 0.45); }
-  70% { box-shadow: 0 0 0 7px rgb(34 160 107 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(34 160 107 / 0); }
+  0% { box-shadow: 0 0 0 0 rgb(255 106 31 / 0.55); }
+  70% { box-shadow: 0 0 0 8px rgb(255 106 31 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(255 106 31 / 0); }
 }
 .pulse-dot {
-  animation: pulse-dot 2.4s ease-out infinite;
+  animation: pulse-dot 2.2s ease-out infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.caret {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .pulse-dot { animation: none; }
+  .marquee-track, .pulse-dot, .caret, .float { animation: none; }
 }
