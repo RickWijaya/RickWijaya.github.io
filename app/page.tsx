@@ -87,10 +87,10 @@ function Hero() {
           {/* Blue arch the portrait stands in front of. */}
           <div aria-hidden className="absolute inset-x-[12%] bottom-0 h-[80%] rounded-t-full bg-blue" />
           <Image
-            src="/images/profile-cut.webp"
+            src="/images/profile-hero.webp"
             alt={`Portrait of ${profile.name}`}
-            width={604}
-            height={979}
+            width={732}
+            height={1100}
             loading="eager"
             fetchPriority="high"
             className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
